@@ -1,0 +1,31 @@
+[project]
+name = "ascii-art"
+version = "0.1.0"
+description = "Turn any video or image into colored ASCII art - reel-ready, with a typing code panel"
+requires-python = ">=3.10"
+dependencies = ["numpy", "opencv-python", "pillow", "imageio-ffmpeg"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "matplotlib", "pstyle @ git+https://github.com/KRoT55/pstyle"]
+
+[project.scripts]
+ascii-art = "ascii_art.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ascii_art = ["assets/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+ignore = ["EXE002"]  # Windows/NTFS marks every file executable

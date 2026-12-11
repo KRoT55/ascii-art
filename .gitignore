@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/raw/
+data/processed/
+*.parquet
+*.csv
+.env
+reports/figures/*.html
+reports/*.mp4
+*_ascii_*.mp4
+*_ascii_*.png
