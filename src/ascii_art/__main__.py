@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .glyphs import CHARSETS
@@ -43,6 +44,7 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--seconds", type=float, help="convert only the first N seconds")
     p.add_argument("--no-audio", action="store_true")
     a = p.parse_args(argv)
+    print("ascii-art · made by KRoT55 · github.com/KRoT55", file=sys.stderr)
 
     opts = RenderOptions(cols=a.cols, charset=a.charset, font_size=a.font_size, mode=a.mode,
                          contrast=a.contrast, gamma=a.gamma, bg_threshold=a.bg,
